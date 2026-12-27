@@ -1,20 +1,21 @@
-# Saud Alhelali's Personal Website
+# alhelali.net
 
-This is my personal website built with HTML, CSS, and JavaScript. It features a minimal design with dark/light theme support and bilingual (English/Arabic) interface.
+Saud Alhelali's personal website: one minimal page in English and Arabic, light and dark.
 
-## Features
+The name reacts to a moving light. It follows the cursor or a finger, and drifts by itself on touch screens. Clicking the name changes the site's colour.
 
-- Responsive design
-- Dark/Light theme toggle
-- English/Arabic language support
-- Interactive code editor
-- Syntax highlighting
-- Custom domain support (alhelali.net)
+## Structure
 
-## Technologies Used
+- `index.html`: all page text, in both languages (`.en` / `.ar`)
+- `assets/site.css`: styles
+- `src/`: strict TypeScript, compiled to `assets/js/`
+- `src/name.widget.ts`: the animated name
 
-- HTML5
-- CSS3
-- JavaScript
-- Highlight.js for code syntax highlighting
-- Google Fonts (IBM Plex Sans & IBM Plex Sans Arabic)
+## Development
+
+```bash
+npm install
+npm start
+```
+
+This serves the site at http://localhost:4173. GitHub Pages serves the repository as it is, so run `npm run build` and commit `assets/js/` after changing anything in `src/`.

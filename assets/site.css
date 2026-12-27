@@ -1,0 +1,148 @@
+@property --accent {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #ff4a2b;
+}
+
+:root {
+    color-scheme: light;
+    --bg: #f2f5f8;
+    --ink: #0c1524;
+    --soft: #566174;
+    --shade: 15%;
+    --glow: 20%;
+    transition: --accent .7s;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #0a101b;
+    --ink: #eef3fa;
+    --soft: #93a0b5;
+    --shade: 38%;
+    --glow: 24%;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    min-height: 100svh;
+    padding: 20px max(4vw, 20px) 28px;
+    isolation: isolate;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1rem/1.6 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* The glow behind the page, centred on the light. */
+body::before {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 110vmax;
+    height: 110vmax;
+    margin: -55vmax;
+    pointer-events: none;
+    translate: var(--glow-x, 20vw) var(--glow-y, 30vh);
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) var(--glow), transparent), transparent);
+}
+
+/* Both languages live in the HTML; only the active one is shown. */
+html[lang='en'] .ar, html[lang='ar'] .en { display: none; }
+
+a {
+    color: inherit;
+    padding-bottom: 2px;
+    text-decoration: none;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat;
+    transition: background-size .35s cubic-bezier(.2, .8, .2, 1);
+}
+[dir='rtl'] a { background-position: 100% 100%; }
+a:hover { background-size: 0 2px; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+ul { padding: 0; list-style: none; }
+h2 { margin-bottom: 12px; font-size: 1rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 400; }
+.quiet { color: var(--soft); }
+
+header { display: flex; justify-content: flex-end; gap: 10px; font-weight: 500; }
+header button { display: grid; place-items: center; min-width: 44px; height: 44px; }
+#theme i {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid;
+    border-radius: 50%;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    transition: rotate .5s cubic-bezier(.2, .8, .2, 1);
+}
+[data-theme='dark'] #theme i { rotate: 180deg; }
+
+/* The name */
+h1 { align-self: center; padding-block: 4vh; font: inherit; }
+.name {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    font-size: 14vw;
+    font-weight: 250;
+    line-height: 1.05;
+    letter-spacing: -.04em;
+    text-align: start;
+    white-space: nowrap;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
+.name.ar { font-size: 12.6vw; line-height: 1.75; letter-spacing: 0; }
+.face, .shade { display: block; }
+.face {
+    --near: 7vw;
+    --mid: 20vw;
+    --far: 38vw;
+    position: relative;
+    color: transparent;
+    background: radial-gradient(
+        circle at var(--light-x, 20%) var(--light-y, 50%),
+        var(--accent) var(--near),
+        color-mix(in oklab, var(--accent) 45%, var(--ink)) var(--mid),
+        var(--ink) var(--far)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+/* Room for the dots under the last letter, which the text clip would cut off. */
+.ar .face { padding-bottom: .4em; margin-bottom: -.4em; }
+.shade {
+    position: absolute;
+    inset: 0;
+    color: color-mix(in srgb, var(--accent) var(--shade), var(--bg));
+    transform: translate(var(--shadow-x, 8px), var(--shadow-y, 8px));
+}
+.glyph { font-variation-settings: 'wght' 250; }
+
+main { display: grid; grid-template-columns: 1.1fr 1.35fr 1.35fr; gap: 40px clamp(28px, 5vw, 90px); }
+.invite { margin-top: 14px; font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; }
+#work li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding-block: 5px; }
+#projects li + li { margin-top: 12px; }
+footer { margin-top: 36px; font-size: .875rem; }
+
+::view-transition-group(root) { animation-duration: .4s; }
+
+@media (max-width: 900px) {
+    .name { font-size: 22vw; }
+    .name.ar { font-size: 23vw; line-height: 1.45; }
+    .word { display: block; }
+    .face { --near: 14vw; --mid: 38vw; --far: 66vw; }
+    main { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
